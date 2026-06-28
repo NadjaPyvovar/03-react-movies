@@ -47,9 +47,13 @@ function MovieModal({ movie, onClose }: MovieModalProps) {
           &times;
         </button>
         <img
-          src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
-          alt={movie.title}
           className={css.image}
+          src={
+            movie.backdrop_path
+              ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+              : '/placeholder.svg'
+          }
+          alt={movie.title}
         />
         <div className={css.content}>
           <h2>{movie.title}</h2>
